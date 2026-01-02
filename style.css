@@ -1,0 +1,149 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Floating Background */
+.floating span{
+    position:absolute;
+    width:40px;
+    height:40px;
+    background:rgba(255,255,255,0.15);
+    border-radius:50%;
+    animation: float 10s infinite ease-in-out;
+}
+.floating span:nth-child(1){ left:10%; animation-delay:0s;}
+.floating span:nth-child(2){ left:50%; animation-delay:2s;}
+.floating span:nth-child(3){ left:80%; animation-delay:4s;}
+
+@keyframes float{
+    0%{ top:100%; transform:scale(0);}
+    50%{ transform:scale(1);}
+    100%{ top:-10%; transform:scale(0);}
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 10%;
+    animation: slideDown 1s ease;
+}
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    transition:0.3s;
+}
+.navbar a:hover{
+    color:#ffd369;
+}
+
+/* Hero */
+.hero{
+    height:90vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    animation: fadeIn 2s ease;
+}
+
+/* Gradient Text Animation */
+.gradient-text{
+    font-size:48px;
+    background: linear-gradient(90deg,#ffd369,#fff,#ffd369);
+    background-size:200%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation: gradientMove 3s infinite linear;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0%;}
+    100%{background-position:200%;}
+}
+
+/* Button */
+.btn{
+    padding:12px 35px;
+    background:#ffd369;
+    color:#333;
+    border-radius:30px;
+    margin-top:20px;
+    text-decoration:none;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+.btn:hover{
+    box-shadow:0 0 20px #ffd369;
+    transform:scale(1.1);
+}
+
+/* Cards */
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:60px 10%;
+    background:white;
+    color:#333;
+}
+
+.card{
+    background:#f4f4f4;
+    padding:30px;
+    width:260px;
+    border-radius:15px;
+    text-align:center;
+    animation: fadeUp 1s ease forwards;
+    opacity:0;
+    transition:0.4s;
+}
+.card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Card delays */
+.delay1{animation-delay:0.3s;}
+.delay2{animation-delay:0.6s;}
+.delay3{animation-delay:0.9s;}
+
+/* Footer */
+footer{
+    background:#111;
+    padding:20px;
+    text-align:center;
+    color:#aaa;
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+@keyframes slideDown{
+    from{transform:translateY(-40px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+@keyframes fadeUp{
+    from{transform:translateY(40px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .cards{flex-direction:column; align-items:center;}
+    .gradient-text{font-size:34px;}
+}
